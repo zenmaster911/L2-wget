@@ -4,13 +4,12 @@ import (
 	"fmt"
 	"io"
 	"net/http"
-	"os"
 )
 
 func Download(link string) ([]byte, string, error) {
 
 	client := &http.Client{}
-	os.MkdirAll("asdfas", 0755)
+
 	req, err := http.NewRequest("GET", link, nil)
 	if err != nil {
 
