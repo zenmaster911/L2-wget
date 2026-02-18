@@ -36,7 +36,6 @@ func (c *Crawler) Crawl(targetURL string, depth int) {
 		return
 	}
 
-	// Нормализуем URL (убираем якоря)
 	u, err := url.Parse(targetURL)
 	if err != nil {
 		return
@@ -77,9 +76,7 @@ func (c *Crawler) Crawl(targetURL string, depth int) {
 			if linkURL.Host == c.Config.URL.Host {
 				c.WG.Add(1)
 				go c.Crawl(link, depth+1)
-			} else {
-				// Внешние ресурсы (картинки, стили) тоже можно качать,
-				// но в данном примере ограничимся одним доменом
+
 			}
 		}
 	}

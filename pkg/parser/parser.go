@@ -12,15 +12,6 @@ import (
 	"golang.org/x/net/html"
 )
 
-// func Parser(url string, depth int, wg *sync.WaitGroup) {
-
-// 	data, ctype, err := downloader.Download(url, wg)
-// 	if err != nil {
-// 		log.Printf("data download error from %s: %v", url, err)
-// 	}
-// 	doc, err := html.P
-// }
-
 func ExtractAndRewriteLinks(data []byte, currentURL *url.URL) []string {
 	var links []string
 	doc, err := html.Parse(bytes.NewReader(data))
